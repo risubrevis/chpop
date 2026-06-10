@@ -1,0 +1,37 @@
+# ── RPM package metadata (cargo-generate-rpm) ────────────────────────
+[package.metadata.generate-rpm]
+name = "chpop"
+license = "MIT"
+summary = """ASCII beer animation that plays on terminal exit."""
+description = """When invoked, chpop plays a short (~2 s) ASCII beer-bottle-\nopening animation in the terminal before cleanly exiting. Perfect as a\nshell exit hook."""
+assets = [
+  { source = "target/release/chpop", dest = "/usr/bin/chpop", mode = "755" },
+]
+
+[package]
+name = "chpop"
+version = "0.1.0"
+edition = "2021"
+description = "A CLI utility that plays an ASCII animation of a beer bottle opening when triggered — perfect as a shell exit hook."
+authors = ["chpop contributors"]
+license = "MIT"
+categories = ["command-line-utilities"]
+keywords = ["beer", "animation", "ascii", "terminal", "exit-hook"]
+
+[dependencies]
+crossterm = "0.28"
+ctrlc = "3.4"
+libc = "0.2"
+
+[build-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[package.metadata.deb]
+name = "chpop"
+depends = "$auto"
+section = "utils"
+priority = "optional"
+assets = [
+  ["target/release/chpop", "usr/bin/chpop", "755"],
+]
